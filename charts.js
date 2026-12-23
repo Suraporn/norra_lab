@@ -240,7 +240,7 @@
   }).catch((err) => { console.error(err); document.querySelectorAll("#chart-equity,#chart-dd,#heatmap,#calendar,#strategies").forEach((h) => { h.textContent = "Data couldn't load."; }); });
 
   // ---------- Alfred (second system) ----------
-  if ($("#al-equity")) fetch("alfred.json?v=5").then((r) => r.json()).then((A) => {
+  if ($("#al-equity")) fetch("alfred.json?v=6").then((r) => r.json()).then((A) => {
     const B = A.base, V = A.versions.high;
     equity($("#al-equity"), B, V);
     drawdown($("#al-dd"), B, V);
@@ -248,7 +248,7 @@
     calendar($("#al-calendar"), V);
   }).catch((err) => { console.error(err); document.querySelectorAll("#al-equity,#al-dd,#al-heatmap,#al-calendar").forEach((h) => { h.textContent = "Data couldn't load."; }); });
   // ---------- other systems: one panel each (prefix-xxx ids) ----------
-  [["qd", "qdbreak.json?v=1"], ["vi", "victor.json?v=1"], ["db", "daybreak.json?v=2"], ["lc", "lucius.json?v=1"]].forEach(([p, f]) => {
+  [["qd", "qdbreak.json?v=2"], ["vi", "victor.json?v=2"], ["db", "daybreak.json?v=3"], ["lc", "lucius.json?v=2"]].forEach(([p, f]) => {
     if (!$(`#${p}-equity`)) return;
     fetch(f).then((r) => r.json()).then((A) => {
       const B = A.base, V = A.versions.high;
