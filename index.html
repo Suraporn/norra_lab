@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Norra Lab | Systematic trading EAs for MetaTrader 5</title>
-<meta name="description" content="Norra Lab builds systematic trading EAs for MetaTrader 5: QDBreak, QuadBreak, Victor, DayBreak and Alfred for gold, and Lucius for silver.">
+<meta name="description" content="Norra Lab builds systematic trading EAs for MetaTrader 5: QDBreak, QuadBreak, DayBreak, Victor and Alfred for gold, and Lucius for silver.">
 <meta property="og:title" content="Norra Lab | Systematic trading EAs for MetaTrader 5">
 <meta property="og:description" content="Rule-based EAs researched on tick data and stress-tested across cost conditions.">
 <link rel="icon" href="favicon.svg">
@@ -38,11 +38,11 @@
 <a class="ea-card" href="#quadbreak"><div class="ea-top"><span class="qb-logo">QB</span><div><b>QuadBreak</b><span>Gold · 13-strategy portfolio</span></div></div>
 <div class="ea-stats"><div><span>Avg. month</span><b class="up">72.5%</b></div><div><span>Max DD</span><b class="dn">51.2%</b></div><div><span>Sharpe</span><b>4.06</b></div></div>
 <span class="pill live"><i></i>Live forward test</span></a>
-<a class="ea-card" href="#victor"><div class="ea-top"><span class="qb-logo">VI</span><div><b>Victor</b><span>Gold · swing trading</span></div></div>
-<div class="ea-stats"><div><span>Avg. month</span><b class="up">11.6%</b></div><div><span>Max DD</span><b class="dn">18.3%</b></div><div><span>Sharpe</span><b>3.33</b></div></div>
-<span class="pill">MT5-tested</span></a>
 <a class="ea-card" href="#daybreak"><div class="ea-top"><span class="qb-logo">DB</span><div><b>DayBreak</b><span>Gold · day trading</span></div></div>
 <div class="ea-stats"><div><span>Avg. month</span><b class="up">16.9%</b></div><div><span>Max DD</span><b class="dn">19.2%</b></div><div><span>Sharpe</span><b>3.83</b></div></div>
+<span class="pill">MT5-tested</span></a>
+<a class="ea-card" href="#victor"><div class="ea-top"><span class="qb-logo">VI</span><div><b>Victor</b><span>Gold · swing trading</span></div></div>
+<div class="ea-stats"><div><span>Avg. month</span><b class="up">11.6%</b></div><div><span>Max DD</span><b class="dn">18.3%</b></div><div><span>Sharpe</span><b>3.33</b></div></div>
 <span class="pill">MT5-tested</span></a>
 <a class="ea-card" href="#alfred"><div class="ea-top"><span class="qb-logo">AL</span><div><b>Alfred</b><span>Gold · one trade a day</span></div></div>
 <div class="ea-stats"><div><span>Avg. month</span><b class="up">8.4%</b></div><div><span>Max DD</span><b class="dn">19.1%</b></div><div><span>Sharpe</span><b>2.65</b></div></div>
@@ -109,15 +109,16 @@
 </table></div>
 </div>
 <div class="qb-card">
-<div class="qb-card-head"><b>Two builds compared</b><span class="muted">same strategies and trades, different position size · Jan 2025 – Nov 2026</span></div>
-<div class="tablewrap"><table class="qb-table profiles" aria-label="QDBreak builds compared">
-<thead><tr><th>Build</th><th>Risk per strategy (QuadBreak / DayBreak part)</th><th>Avg. monthly growth</th><th>Max drawdown</th><th>Sharpe</th><th>$1,000 grows to</th></tr></thead>
+<div class="qb-card-head"><b>Risk profiles compared</b><span class="muted">same signals and trades, different position size · Jan 2025 – Nov 2026</span></div>
+<div class="tablewrap"><table class="qb-table profiles" aria-label="QDBreak risk profiles compared">
+<thead><tr><th>Profile</th><th>Risk per strategy (QuadBreak / DayBreak part)</th><th>Avg. monthly growth</th><th>Max drawdown</th><th>Sharpe</th><th>Calmar</th><th>$1,000 grows to</th></tr></thead>
 <tbody>
-<tr><td>v1.00 · low risk</td><td>0.4% / 0.2%</td><td class="up">18.0%</td><td class="dn">13.0%</td><td>4.83</td><td>$40,160</td></tr>
-<tr class="on"><td>v1.01 · high risk</td><td>1.7% / 0.85%</td><td class="up">80.7%</td><td class="dn">45.7%</td><td>4.75</td><td>$550M</td></tr>
+<tr><td>Low</td><td>0.3% / 0.15%</td><td class="up">13.5%</td><td class="dn">10.0%</td><td>4.84</td><td>35.8</td><td>$16,995</td></tr>
+<tr><td>Medium</td><td>0.64% / 0.32%</td><td class="up">29.0%</td><td class="dn">20.0%</td><td>4.81</td><td>101</td><td>$294,624</td></tr>
+<tr class="on"><td>High · v1.01</td><td>1.7% / 0.85%</td><td class="up">80.7%</td><td class="dn">45.7%</td><td>4.75</td><td>2,653</td><td>$550M</td></tr>
 </tbody>
 </table></div>
-<p class="muted" style="margin:10px 0 2px;font-size:12.5px">Everything else on this panel shows v1.01.</p>
+<p class="muted" style="margin:10px 0 2px;font-size:12.5px">Everything else on this panel shows the high-risk profile (v1.01). The low-risk build v1.00 ships at 0.4% / 0.2%: 18.0% a month with a 13.0% max drawdown.</p>
 </div>
 
 <div class="qb-card">
@@ -246,84 +247,6 @@
 <p class="qb-foot">v1.71, simulated on 151M+ ticks from Jan 2025 to Nov 12, 2026, starting from $1,000. Stats use the raw-spread condition, the weakest of four tested. Sharpe and Sortino are annualized from daily returns. Calmar is the annualized compound return divided by max drawdown, and it's large because gains compound monthly. These are backtest results, not live performance, and simulated results don't guarantee future returns.</p>
 </div>
 </section>
-<section id="victor">
-<h2>Victor</h2>
-<p class="sub">A multi-strategy swing-trading EA for gold.</p>
-
-<div class="qb al">
-<div class="qb-head">
-<div class="qb-brand"><div class="qb-logo">VI</div><div><div class="qb-name">Victor <span>v1.10</span></div><div class="qb-tag">Swing-trading system · XAUUSD</div></div></div>
-<div class="qb-pills"><span class="pill">6 strategies</span><span class="pill">Holds up to 3 days</span><span class="pill">MQL5 · MetaTrader 5</span><span class="pill">Backtest · 0.7% risk</span></div>
-</div>
-
-<p class="qb-intro">Victor runs six independent strategies as one portfolio, mostly on the 4-hour chart, holding trades for up to three days. Every trade has a stop. It was researched on the same tick-level engine and test pipeline as QuadBreak. Method and parameters are kept private.</p>
-
-<div class="qb-arch">
-<div class="mod"><div class="ic">◈</div><b>Signal layer</b><span>6 independent strategies</span></div>
-<div class="arrow">→</div>
-<div class="mod"><div class="ic">◐</div><b>Risk engine</b><span>0.7% of balance per strategy · compounding</span></div>
-<div class="arrow">→</div>
-<div class="mod"><div class="ic">▲</div><b>Execution</b><span>MQL5 expert advisor · MT5</span></div>
-<div class="arrow">→</div>
-<div class="mod"><div class="ic">◉</div><b>Exit</b><span>Automatic stop and target · up to 3-day hold</span></div>
-</div>
-
-<div class="qb-kpis">
-<div><span>Avg. monthly growth</span><b>11.6%</b></div>
-<div><span>Max drawdown</span><b>18.3%</b></div>
-<div><span>Sharpe</span><b>3.33</b></div>
-<div><span>Sortino</span><b>7.9</b></div>
-<div><span>Calmar</span><b>14.8</b></div>
-<div><span>Profit factor</span><b>1.64</b></div>
-<div><span>Win rate</span><b>49%</b></div>
-<div><span>Trades</span><b>1,147</b></div>
-<div><span>Profitable months</span><b>21/23</b></div>
-</div>
-
-<div class="qb-card">
-<div class="qb-card-head"><b>Equity <span class="muted">growth of $1,000, log scale · compounding</span></b>
-<div class="legend chart-legend"><span class="sw main"></span>Normal costs</div>
-</div>
-<div class="chart-host" id="vi-equity" aria-label="Victor equity"></div>
-<div class="qb-card-head sub-head"><b>Drawdown <span class="muted">worst intraday drop from the running peak</span></b></div>
-<div class="chart-host" id="vi-dd" aria-label="Victor drawdown"></div>
-</div>
-
-<div class="qb-card">
-<div class="qb-card-head"><b>Results by period</b><span class="muted">backtest · $1,000 at the start of each period · normal-cost condition</span></div>
-<div class="tablewrap"><table class="qb-table periods" aria-label="Victor backtest results by period">
-<thead><tr><th>Period</th><th>Avg. monthly growth</th><th>Max drawdown</th><th>$1,000 becomes</th></tr></thead>
-<tbody>
-<tr><td>2025</td><td>10.0%</td><td>18.3%</td><td>$3,144</td></tr>
-<tr><td>Jan–Jun 2026</td><td>12.9%</td><td>9.3%</td><td>$2,060</td></tr>
-<tr><td>Jul–Nov 2026</td><td>14.6%</td><td>10.9%</td><td>$1,821</td></tr>
-<tr class="tot"><td>Whole period (23 months)</td><td>11.6%</td><td>18.3%</td><td>$11,498</td></tr>
-</tbody>
-</table></div>
-</div>
-
-<div class="qb-card">
-<div class="qb-card-head"><b>Monthly returns</b><span class="muted">normal-cost condition</span></div>
-<div id="vi-heatmap" class="heat" aria-label="Victor monthly returns"></div>
-</div>
-
-<div class="qb-card cal-card">
-<div class="qb-card-head"><b>Daily P&amp;L</b><span class="muted">normal-cost condition</span></div>
-<div id="vi-calendar" class="cal"></div>
-<div class="chart-tip cal-tip" hidden></div>
-</div>
-
-<div class="qb-card">
-<div class="qb-card-head"><b>Version history</b></div>
-<div class="vh">
-<div><b>v1.00</b><span>First version: three swing strategies</span></div>
-<div class="now"><b>v1.10</b><span>Three new strategies, 6 in total</span></div>
-</div>
-</div>
-
-<p class="qb-foot">These are backtest results for Victor v1.10 on tick data from Jan 2025 to Nov 12, 2026, at 0.7% of balance per strategy with compounding, not live performance. Stats and charts use the normal-cost condition. Sharpe and Sortino are annualized from daily returns. Simulated results don't guarantee future returns.</p>
-</div>
-</section>
 <section id="daybreak">
 <h2>DayBreak</h2>
 <p class="sub">A day-trading EA for gold where every trade closes the same day.</p>
@@ -401,6 +324,84 @@
 </div>
 
 <p class="qb-foot">These are backtest results for DayBreak v1.02 on tick data from Jan 2025 to Nov 12, 2026, at 1% of balance per strategy with compounding, not live performance. Trades counts each part of a scaled exit separately. Stats and charts use the normal-cost condition. Sharpe and Sortino are annualized from daily returns. Simulated results don't guarantee future returns.</p>
+</div>
+</section>
+<section id="victor">
+<h2>Victor</h2>
+<p class="sub">A multi-strategy swing-trading EA for gold.</p>
+
+<div class="qb al">
+<div class="qb-head">
+<div class="qb-brand"><div class="qb-logo">VI</div><div><div class="qb-name">Victor <span>v1.10</span></div><div class="qb-tag">Swing-trading system · XAUUSD</div></div></div>
+<div class="qb-pills"><span class="pill">6 strategies</span><span class="pill">Holds up to 3 days</span><span class="pill">MQL5 · MetaTrader 5</span><span class="pill">Backtest · 0.7% risk</span></div>
+</div>
+
+<p class="qb-intro">Victor runs six independent strategies as one portfolio, mostly on the 4-hour chart, holding trades for up to three days. Every trade has a stop. It was researched on the same tick-level engine and test pipeline as QuadBreak. Method and parameters are kept private.</p>
+
+<div class="qb-arch">
+<div class="mod"><div class="ic">◈</div><b>Signal layer</b><span>6 independent strategies</span></div>
+<div class="arrow">→</div>
+<div class="mod"><div class="ic">◐</div><b>Risk engine</b><span>0.7% of balance per strategy · compounding</span></div>
+<div class="arrow">→</div>
+<div class="mod"><div class="ic">▲</div><b>Execution</b><span>MQL5 expert advisor · MT5</span></div>
+<div class="arrow">→</div>
+<div class="mod"><div class="ic">◉</div><b>Exit</b><span>Automatic stop and target · up to 3-day hold</span></div>
+</div>
+
+<div class="qb-kpis">
+<div><span>Avg. monthly growth</span><b>11.6%</b></div>
+<div><span>Max drawdown</span><b>18.3%</b></div>
+<div><span>Sharpe</span><b>3.33</b></div>
+<div><span>Sortino</span><b>7.9</b></div>
+<div><span>Calmar</span><b>14.8</b></div>
+<div><span>Profit factor</span><b>1.64</b></div>
+<div><span>Win rate</span><b>49%</b></div>
+<div><span>Trades</span><b>1,147</b></div>
+<div><span>Profitable months</span><b>21/23</b></div>
+</div>
+
+<div class="qb-card">
+<div class="qb-card-head"><b>Equity <span class="muted">growth of $1,000, log scale · compounding</span></b>
+<div class="legend chart-legend"><span class="sw main"></span>Normal costs</div>
+</div>
+<div class="chart-host" id="vi-equity" aria-label="Victor equity"></div>
+<div class="qb-card-head sub-head"><b>Drawdown <span class="muted">worst intraday drop from the running peak</span></b></div>
+<div class="chart-host" id="vi-dd" aria-label="Victor drawdown"></div>
+</div>
+
+<div class="qb-card">
+<div class="qb-card-head"><b>Results by period</b><span class="muted">backtest · $1,000 at the start of each period · normal-cost condition</span></div>
+<div class="tablewrap"><table class="qb-table periods" aria-label="Victor backtest results by period">
+<thead><tr><th>Period</th><th>Avg. monthly growth</th><th>Max drawdown</th><th>$1,000 becomes</th></tr></thead>
+<tbody>
+<tr><td>2025</td><td>10.0%</td><td>18.3%</td><td>$3,144</td></tr>
+<tr><td>Jan–Jun 2026</td><td>12.9%</td><td>9.3%</td><td>$2,060</td></tr>
+<tr><td>Jul–Nov 2026</td><td>14.6%</td><td>10.9%</td><td>$1,821</td></tr>
+<tr class="tot"><td>Whole period (23 months)</td><td>11.6%</td><td>18.3%</td><td>$11,498</td></tr>
+</tbody>
+</table></div>
+</div>
+
+<div class="qb-card">
+<div class="qb-card-head"><b>Monthly returns</b><span class="muted">normal-cost condition</span></div>
+<div id="vi-heatmap" class="heat" aria-label="Victor monthly returns"></div>
+</div>
+
+<div class="qb-card cal-card">
+<div class="qb-card-head"><b>Daily P&amp;L</b><span class="muted">normal-cost condition</span></div>
+<div id="vi-calendar" class="cal"></div>
+<div class="chart-tip cal-tip" hidden></div>
+</div>
+
+<div class="qb-card">
+<div class="qb-card-head"><b>Version history</b></div>
+<div class="vh">
+<div><b>v1.00</b><span>First version: three swing strategies</span></div>
+<div class="now"><b>v1.10</b><span>Three new strategies, 6 in total</span></div>
+</div>
+</div>
+
+<p class="qb-foot">These are backtest results for Victor v1.10 on tick data from Jan 2025 to Nov 12, 2026, at 0.7% of balance per strategy with compounding, not live performance. Stats and charts use the normal-cost condition. Sharpe and Sortino are annualized from daily returns. Simulated results don't guarantee future returns.</p>
 </div>
 </section>
 <section id="alfred">
@@ -592,9 +593,9 @@
 <section id="faq">
 <h2>FAQ</h2>
 <details><summary>Do you manage my money?</summary><p>No. Our EAs run on your own MetaTrader 5 account with your own broker. Your funds stay in your account, and you can pause or remove an EA at any time.</p></details>
-<details><summary>Which EAs are trading live?</summary><p>QuadBreak and Alfred are forward-testing on live accounts. QDBreak, Victor and DayBreak have passed the MT5 Strategy Tester, and Lucius is still in development. The figures on this page are backtests.</p></details>
+<details><summary>Which EAs are trading live?</summary><p>QuadBreak and Alfred are forward-testing on live accounts. QDBreak, DayBreak and Victor have passed the MT5 Strategy Tester, and Lucius is still in development. The figures on this page are backtests.</p></details>
 <details><summary>What do I need to run them?</summary><p>An MT5 account with a broker that offers gold (XAUUSD) or silver (XAGUSD), ideally with low spreads and commissions, and a Windows VPS so the EA runs without interruption.</p></details>
-<details><summary>Which one is right for me?</summary><p>It depends on how much drawdown you can sit through. Victor, DayBreak, Alfred and Lucius aim for drawdowns around 20%; QuadBreak and QDBreak at their default settings can fall about 50% on the way to much higher growth. Most people should start small.</p></details>
+<details><summary>Which one is right for me?</summary><p>It depends on how much drawdown you can sit through. DayBreak, Victor, Alfred and Lucius aim for drawdowns around 20%; QuadBreak and QDBreak at their default settings can fall about 50% on the way to much higher growth. Most people should start small.</p></details>
 <details><summary>Can I see the strategies?</summary><p>No. The logic and parameters stay private. You get the compiled EA, the risk settings and the results.</p></details>
 <details><summary>How much does it cost?</summary><p>Send us an email and we'll reply with the subscription options and setup details.</p></details>
 </section>
